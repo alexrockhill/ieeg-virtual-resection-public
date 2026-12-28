@@ -173,6 +173,20 @@ is the complex SEEG population fragility was built for. Routing each arm to the
 algorithm validated on it, and testing whether within-arm prediction of surgical
 success improves, is the natural next step.
 
+**On the fragility side the split only partly checks out, and only for ECoG.** The
+fragility surgical-success model can be put through the same focal/multifocal cut
+on its home cohort, but the public ds003029 is entirely ECoG: the complex
+multifocal SEEG cases (almost all Cleveland Clinic), the population fragility was
+built for and the arm just described, are not in the public release and cannot be
+checked at all. Within the public ECoG cases (n=20; umf004, the lone SEEG, is
+excluded), split at the median focality score, the MORF P(success) separates
+seizure-free from not only in the focal arm (AUC **0.75**, n=10); in the multifocal
+arm it is at chance (AUC **0.52**, n=10). So on the patients we can check, the
+algorithm's predictive power sits in the focal implants, not in the multifocal
+SEEG cases it is meant for, which stay untested in public data.
+
+![Fragility MORF P(success) against focality on the public ECoG cohort; the model separates outcome in the focal arm, not the multifocal one](fragility_focality.png)
+
 ---
 
 No patient data are included in this repository; only derived per-patient summary
