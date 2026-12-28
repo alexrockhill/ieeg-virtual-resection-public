@@ -142,19 +142,12 @@ features: implant laterality (unilateral vs bilateral), implant size (number of
 good contacts), and ictal beta involvement (fraction of contacts whose 13-30 Hz
 power changes more than two-fold from 60 s before onset to 20 s after).
 
-| Feature (oriented so larger = better candidate) | AUC vs surgical success |
-|---|---|
-| implant size (smaller) | 0.64 |
-| ictal beta focality (fewer contacts) | 0.58 |
-| implant laterality (unilateral) | 0.56 |
-| focality score (the three combined, a-priori) | **0.65** |
-| *reference:* lesional on MRI | 0.64 |
-
-The score separates surgical success about as well as the lesional/non-lesional
-call and no better (a fitted logistic model does not cross-validate above chance,
-leave-one-out 0.52, the features being collinear focality proxies with only 56
-patients). Pre-treatment focality is a weak predictor of surgical success. What it
-does cleanly is **sort patients into the two arms**:
+Combined a priori (unilateral, small implant, focal ictal beta), the focality
+score reaches **AUC 0.65** against surgical success, about the same as the
+lesional/non-lesional call (0.64) and no better. A fitted logistic model does not
+cross-validate above chance (leave-one-out 0.52), the features being collinear
+focality proxies with only 56 patients. Pre-treatment focality is a weak predictor
+of surgical success. What it does cleanly is **sort patients into the two arms**:
 
 | Arm (candidacy tertile) | n | median contacts | beta involvement | unilateral | surgical success |
 |---|---|---|---|---|---|
