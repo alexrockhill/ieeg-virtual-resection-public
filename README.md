@@ -167,12 +167,21 @@ public ds003029 is entirely ECoG, so the multifocal SEEG cases fragility was bui
 for (almost all Cleveland Clinic) are absent and cannot be checked. Within the
 public ECoG cases (n=20; umf004, the lone SEEG, excluded), fragility P(success)
 separates outcome only on the more focal implants. Sweeping the focality cutoff, its
-accuracy across the included group rises from 0.60 over all 20 cases to 0.80 as the
-cutoff keeps only the more focal ones; its predictive power sits in the focal
-implants, not the multifocal SEEG cases it is meant for, which public data cannot
-test.
+accuracy across the included group rises from 0.60 over all 20 cases to roughly 0.80
+on the more focal subgroups (the far tail is one or two patients); its predictive
+power sits in the focal implants, not the multifocal SEEG cases it is meant for,
+which public data cannot test.
 
 ![Fragility accuracy against the focality cutoff; accuracy across the included ECoG group climbs as the cutoff keeps only more focal cases](fragility_focality.png)
+
+**The same pattern holds when fragility is run on HUP.** Across all 55 HUP patients
+fragility P(success) is at chance (AUC 0.47, accuracy 0.62), but its accuracy climbs
+on the more focal subgroups, reaching 0.78 to 0.88 on the most focal handful of
+implants and classifying the single most focal patient correctly. Wherever the model
+has any signal, in the public ECoG cohort or in HUP, it is on the focal implants,
+not the multifocal SEEG cases it was built for.
+
+![Fragility P(success) accuracy on HUP across subgroups of increasing focality; at chance overall but rising on the more focal cases](fragility_focality_hup.png)
 
 ---
 

@@ -72,9 +72,9 @@ t.to_csv(f"{HOME}/fragility_focality_ecog.csv", index=False)
 # accuracy across the included (>= cutoff) group, swept over the focality cutoff
 foc, yv, pv = t["focality"].to_numpy(), t["y"].to_numpy(int), t["p"].to_numpy()
 pred = (pv > 0.5).astype(int)
-cuts = np.unique(np.quantile(foc, np.linspace(0.0, 0.75, 30)))
+cuts = np.unique(foc)
 S = pd.DataFrame([(c, int((foc >= c).sum()), float(np.mean(pred[foc >= c] == yv[foc >= c])))
-                  for c in cuts if (foc >= c).sum() >= 4], columns=["cut", "n", "acc"])
+                  for c in cuts if (foc >= c).sum() >= 1], columns=["cut", "n", "acc"])
 
 sns.set_theme(style="whitegrid", context="notebook")
 fig, ax = plt.subplots(figsize=(8.5, 4.8))
