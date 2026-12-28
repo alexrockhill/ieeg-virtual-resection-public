@@ -146,38 +146,31 @@ Combined a priori (unilateral, small implant, focal ictal beta), the focality
 score reaches **AUC 0.65** against surgical success, matching the lesional/non-lesional
 call (0.64); a fitted logistic model does not cross-validate above chance
 (leave-one-out 0.52). Pre-treatment focality is a weak predictor of surgical
-success; what it does is sort patients into two arms. Sweeping the split, the best
-separation (balanced accuracy 0.64) barely beats the median split (0.62) and never
-leaves the neighborhood of chance:
+success; what it does is sort patients into two arms. Sweeping the split, even its
+best in-sample separation (balanced accuracy 0.64) never leaves the neighborhood of
+chance:
 
 | Arm (peak focality split) | n | median contacts | beta involvement | unilateral | surgical success |
 |---|---|---|---|---|---|
 | multifocal | 35 | 118 | 60% | 0.48 | 54% |
 | focal | 21 | 89 | 17% | 0.88 | **81%** |
 
-![Balanced accuracy of the focality split swept over the cutoff; the peak barely beats the median split and hugs chance](candidacy_split_sweep.png)
+![Balanced accuracy of the focality split swept over the cutoff; even the best in-sample split hugs chance](candidacy_split_sweep.png)
 
 The focal arm (small, unilateral, focal ictal beta) is the mostly-ECoG population
 synchronizability was built for; the multifocal arm (large, bilateral) is the
 complex SEEG population fragility was built for. Routing each arm to the algorithm
 validated on it is the natural next step.
 
-**On the fragility side the split only partly checks out, and only for ECoG.** The
+**On the fragility side the pattern only partly checks out, and only for ECoG.** The
 public ds003029 is entirely ECoG, so the multifocal SEEG cases fragility was built
 for (almost all Cleveland Clinic) are absent and cannot be checked. Within the
-public ECoG cases (n=20; umf004, the lone SEEG, excluded), split at the median
-focality score, fragility P(success) separates seizure-free from not in the more
-focal cases (AUC **0.75**, n=10) but is at chance in the less focal cases (AUC
-**0.52**, n=10): its predictive power sits in the focal implants, not the multifocal
-SEEG cases it is meant for.
-
-| ECoG arm | n | fragility P(success) AUC | accuracy |
-|---|---|---|---|
-| more focal | 10 | **0.75** | 0.80 |
-| less focal | 10 | 0.52 | 0.40 |
-
-Sweeping that cutoff, fragility accuracy across the included (more focal) group
-rises from 0.60 over all 20 ECoG cases to 0.80 at the focal half:
+public ECoG cases (n=20; umf004, the lone SEEG, excluded), fragility P(success)
+separates outcome only on the more focal implants. Sweeping the focality cutoff, its
+accuracy across the included group rises from 0.60 over all 20 cases to 0.80 as the
+cutoff keeps only the more focal ones; its predictive power sits in the focal
+implants, not the multifocal SEEG cases it is meant for, which public data cannot
+test.
 
 ![Fragility accuracy against the focality cutoff; accuracy across the included ECoG group climbs as the cutoff keeps only more focal cases](fragility_focality.png)
 
