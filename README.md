@@ -149,11 +149,10 @@ cross-validate above chance (leave-one-out 0.52), the features being collinear
 focality proxies with only 56 patients. Pre-treatment focality is a weak predictor
 of surgical success. What it does cleanly is **sort patients into the two arms**:
 
-| Arm (candidacy tertile) | n | median contacts | beta involvement | unilateral | surgical success |
+| Arm (median focality split) | n | median contacts | beta involvement | unilateral | surgical success |
 |---|---|---|---|---|---|
-| multifocal | 19 | 148 | 64% | 0.37 | 53% |
-| mid | 18 | 110 | 52% | 0.64 | 61% |
-| focal | 19 | 87 | 16% | 0.88 | **79%** |
+| multifocal | 28 | 124 | 59% | 0.41 | 54% |
+| focal | 28 | 90 | 29% | 0.85 | **75%** |
 
 ![Candidacy score by surgical success, with the focal/multifocal threshold](candidacy_distribution.png)
 
@@ -183,7 +182,11 @@ SEEG cases it is meant for, which stay untested in public data.
 | focal (small implant, focal ictal beta) | 10 | **0.75** | 0.80 |
 | multifocal | 10 | 0.52 | 0.40 |
 
-![Fragility MORF P(success) against focality on the public ECoG cohort; the model separates outcome in the focal arm, not the multifocal one](fragility_focality.png)
+Sweeping the focality cutoff, the MORF accuracy across the included (more-focal)
+group rises from 0.60 over all 20 ECoG cases to 0.80 once restricted to the focal
+half, then falls back at very small group sizes:
+
+![Fragility MORF accuracy against the focality cutoff: accuracy across the included ECoG group climbs as the cutoff keeps only more focal cases](fragility_focality.png)
 
 ---
 

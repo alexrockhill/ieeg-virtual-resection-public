@@ -69,23 +69,27 @@ print(f"  focal arm      n={fo[0]}  MORF AUC={fo[1]:.3f}  acc={fo[2]:.3f}")
 print(f"  multifocal arm n={mu[0]}  MORF AUC={mu[1]:.3f}  acc={mu[2]:.3f}")
 t.to_csv(f"{HOME}/fragility_focality_ecog.csv", index=False)
 
+# accuracy across the included (>= cutoff) group, swept over the focality cutoff
+foc, yv, pv = t["focality"].to_numpy(), t["y"].to_numpy(int), t["p"].to_numpy()
+pred = (pv > 0.5).astype(int)
+cuts = np.unique(np.quantile(foc, np.linspace(0.0, 0.75, 30)))
+S = pd.DataFrame([(c, int((foc >= c).sum()), float(np.mean(pred[foc >= c] == yv[foc >= c])))
+                  for c in cuts if (foc >= c).sum() >= 4], columns=["cut", "n", "acc"])
+
 sns.set_theme(style="whitegrid", context="notebook")
-fig, ax = plt.subplots(figsize=(7, 5))
-SUCC, FAIL = "#0173B2", "#DE8F05"
-for lab, c, m in [(1, SUCC, "seizure-free (Engel I)"), (0, FAIL, "not seizure-free")]:
-    s = t[t.y == lab]
-    ax.scatter(s["focality"], s["p"], c=c, s=90, edgecolor="k", lw=0.6, label=m, zorder=3)
-ax.axhline(0.5, color="0.5", ls="--", lw=1)
-ax.axvline(med, color="0.5", ls=":", lw=1)
-ax.set_xlabel("focality score  (implant size + ictal beta extent; larger = more focal)")
-ax.set_ylabel("fragility MORF  P(success)")
-ax.annotate(f"multifocal arm\nMORF AUC {mu[1]:.2f} (n={mu[0]})", (0.03, 0.97),
-            xycoords="axes fraction", va="top", fontsize=9, color="0.35")
-ax.annotate(f"focal arm\nMORF AUC {fo[1]:.2f} (n={fo[0]})", (0.97, 0.97),
-            xycoords="axes fraction", va="top", ha="right", fontsize=9, color="0.35")
-ax.set_title(f"Fragility P(success) separates outcome only in focal ECoG cases\n"
-             f"(ds003029, public cohort is all ECoG; n={len(t)})", fontsize=11)
-ax.legend(fontsize=9, loc="lower center")
+fig, ax = plt.subplots(figsize=(7, 4.6))
+ax.plot(S["cut"], S["acc"], "-o", color="#0173B2", lw=2.2, ms=5)
+base = float(np.mean(pred == yv))
+ax.axhline(base, color="0.55", ls="--", lw=1.2, label=f"whole ECoG cohort ({base:.2f})")
+for _, r in S.iloc[::6].iterrows():
+    ax.annotate(f"n={int(r.n)}", (r.cut, r.acc), textcoords="offset points",
+                xytext=(0, 8), ha="center", fontsize=8, color="0.4")
+ax.set_xlabel("focality cutoff  (include patients with focality score >= cutoff; higher = more focal)")
+ax.set_ylabel("MORF accuracy across the included group")
+ax.set_ylim(0.3, 1.0)
+ax.set_title("Fragility MORF P(success): the more focal the included ECoG cases,\n"
+             "the higher the accuracy (ds003029)", fontsize=11)
+ax.legend(fontsize=9, loc="lower right")
 sns.despine(ax=ax)
 fig.tight_layout()
 fig.savefig(f"{HOME}/fragility_focality.png", bbox_inches="tight", dpi=120)
