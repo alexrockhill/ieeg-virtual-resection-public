@@ -39,6 +39,26 @@ pipeline does not.**
   those 13 subjects: Pearson **r = 0.42** (not significant). The signal pipeline is
   not demonstrably reproduced from public data.
 
+Per-patient synchronizability drop, ours (from public ds004100 raw) vs the authors'
+(recovered notebook values), oriented so positive = synchronizability falls from
+before to after onset:
+
+| HUP patient | seizures | authors' drop | our drop |
+|---|---|---|---|
+| HUP070 | 3 | 0.166 | -0.004 |
+| HUP116 | 3 | 0.162 | 0.205 |
+| HUP107 | 3 | 0.149 | 0.156 |
+| HUP106 | 3 | 0.111 | 0.059 |
+| HUP094 | 3 | 0.108 | 0.089 |
+| HUP064 | 1 | 0.071 | 0.087 |
+| HUP074 | 3 | 0.068 | 0.086 |
+| HUP087 | 2 | 0.060 | 0.095 |
+| HUP105 | 2 | 0.036 | 0.087 |
+| HUP086 | 2 | 0.024 | 0.090 |
+| HUP080 | 3 | 0.018 | 0.017 |
+| HUP082 | 3 | -0.014 | 0.079 |
+| HUP065 | 3 | -0.056 | 0.018 |
+
 **Replication provenance**
 
 - **Their code:** [`ieeg-portal/EpiVR`](https://github.com/ieeg-portal/EpiVR), notebook [`e01A. Connectivity Matrix as feature.ipynb`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/rsrch_vresect_validation/e01A.%20Connectivity%20Matrix%20as%20feature.ipynb) (+ helper [`akhambhati/Echobase`](https://github.com/akhambhati/Echobase)).
