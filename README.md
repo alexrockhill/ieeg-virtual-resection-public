@@ -29,20 +29,22 @@ pipeline does not.**
   own recovered intermediate values, including the Mayo patients whose recordings
   are not public; it confirms the scoring step, not an independent reproduction
   from signal.
-- **Raw to measure (public signal, strictly matched subjects).** Only the HUP
-  patients can appear in the public ds004100; the Mayo recordings are not public.
-  Of the authors' 20 HUP patients, 17 match a public recording by subject, and even
-  then the same seizure clip cannot be confirmed. On those strictly matched
-  subjects our from-raw synchronizability correlates with the authors' measure at
-  only Pearson **r = 0.71** (mean over the pre-onset window), low enough that it
-  does not by itself establish that the signal pipeline reproduces theirs.
+- **Raw to measure (public signal, patient level only).** Only the HUP patients
+  can appear in the public ds004100; the Mayo recordings are not public, and 13 HUP
+  patients appear in both the authors' cohort and ds004100. The public clips and the
+  authors' notebook clips are cropped to different time windows, so the per-second
+  synchronizability series cannot be compared bin by bin. Comparing instead the
+  biomarker itself, the overall pre-to-onset drop in synchronizability (one value
+  per patient), our from-raw drop and the authors' drop agree only weakly across
+  those 13 subjects: Pearson **r = 0.42** (not significant). The signal pipeline is
+  not demonstrably reproduced from public data.
 
 **Replication provenance**
 
 - **Their code:** [`ieeg-portal/EpiVR`](https://github.com/ieeg-portal/EpiVR), notebook [`e01A. Connectivity Matrix as feature.ipynb`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/rsrch_vresect_validation/e01A.%20Connectivity%20Matrix%20as%20feature.ipynb) (+ helper [`akhambhati/Echobase`](https://github.com/akhambhati/Echobase)).
 - **Their data:** the per-second series [`data/e01A_broadband_CC.csv`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/data/e01A_broadband_CC.csv) the same repo released (present before commit [`21df54d`](https://github.com/ieeg-portal/EpiVR/commit/21df54d19dc21c53bb0d61c3f03e5838196ab135)), plus the raw recordings on iEEG.org / OpenNeuro.
 - **Our code:** [`hup_synchronizability_auc.py`](hup_synchronizability_auc.py).
-- **Match:** our scoring of the authors' recovered series reproduces **0.825 vs the published 0.89**, so the scoring step is faithful; but our from-raw measure matches theirs only weakly (**r = 0.71** across the 17 subject-matched HUP patients, same seizure unconfirmed), so the signal pipeline itself is not demonstrably reproduced from public data.
+- **Match:** our scoring of the authors' recovered series reproduces **0.825 vs the published 0.89**, so the scoring step is faithful; but the biomarker computed from public raw signal agrees with theirs only weakly at the patient level (synchronizability-drop **r = 0.42**, n = 13; the clips are cropped differently in time, so no per-second comparison is possible), so the signal pipeline itself is not demonstrably reproduced from public data.
 
 ---
 
