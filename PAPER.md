@@ -202,13 +202,15 @@ The score separates outcome about as well as the lesional/non-lesional call and
 no better; a logistic model that fits weights does not cross-validate above
 chance (leave-one-out AUC 0.52), the features being collinear focality proxies
 with only 56 patients. Pre-treatment focality is a weak outcome predictor, as
-expected from §1-4. What it does cleanly is sort patients into the two arms:
+expected from §1-4. At its Youden-optimal cutpoint, the best single threshold the
+score can draw, it separates Engel I from Engel II+ with sensitivity 0.47 and
+specificity 0.80 (Youden J 0.27): real but weak. That cutpoint sorts patients into
+the two arms:
 
-| Arm (candidacy tertile) | n | median contacts | beta involvement | unilateral | surgical success |
+| Arm (Youden-optimal cutpoint) | n | median contacts | beta involvement | unilateral | Engel I |
 |---|---|---|---|---|---|
-| multifocal | 19 | 148 | 64% | 0.37 | 53% |
-| mid | 18 | 110 | 52% | 0.64 | 61% |
-| focal | 19 | 87 | 16% | 0.88 | **79%** |
+| multifocal | 35 | 118 | 60% | 0.48 | 54% |
+| focal | 21 | 89 | 17% | 0.88 | **81%** |
 
 The focal arm (small, unilateral, focal ictal beta) is the mostly-ECoG resection
 population synchronizability was built for; the multifocal arm (large, bilateral,

@@ -146,16 +146,16 @@ Combined a priori (unilateral, small implant, focal ictal beta), the focality
 score reaches **AUC 0.65** against surgical success, matching the lesional/non-lesional
 call (0.64); a fitted logistic model does not cross-validate above chance
 (leave-one-out 0.52). Pre-treatment focality is a weak predictor of surgical
-success; what it does is sort patients into two arms. Sweeping the split, even its
-best in-sample separation (balanced accuracy 0.64) never leaves the neighborhood of
-chance:
+success. At its Youden-optimal cutpoint, the best single threshold the score can
+draw, it separates Engel I from Engel II+ with sensitivity 0.47 and specificity 0.80
+(**Youden J 0.27**): real but weak. That cutpoint sorts patients into two arms:
 
-| Arm (peak focality split) | n | median contacts | beta involvement | unilateral | surgical success |
+| Arm (Youden-optimal cutpoint) | n | median contacts | beta involvement | unilateral | Engel I |
 |---|---|---|---|---|---|
 | multifocal | 35 | 118 | 60% | 0.48 | 54% |
 | focal | 21 | 89 | 17% | 0.88 | **81%** |
 
-![Balanced accuracy of the focality split swept over the cutoff; even the best in-sample split hugs chance](candidacy_split_sweep.png)
+![ROC of the focality score against surgical outcome; the Youden-optimal cutpoint separates Engel I from II+ only weakly](candidacy_roc.png)
 
 The focal arm (small, unilateral, focal ictal beta) is the mostly-ECoG population
 synchronizability was built for; the multifocal arm (large, bilateral) is the
