@@ -30,8 +30,12 @@ pipeline does not.**
   ds004100; it confirms the scoring step, not an independent reproduction from
   signal.
 - **Raw to measure (public signal, patient level only).** The Mayo patients are
-  not in ds004100, so only the authors' HUP patients can be matched to it; 13 of
-  them appear in both the authors' cohort and ds004100. The public clips and the
+  not in ds004100, so only the authors' HUP patients can be matched to it.
+  Cross-referencing the published cohort (Brain 2019 Table S1) against the authors'
+  notebook and ds004100 leaves **13 HUP patients present in all three**, each with a
+  seizure count that matches Table S1; HUP111 is dropped for a seizure-count
+  mismatch (notebook 6, Table S1 16). These 13 validated patients are used below.
+  The public clips and the
   authors' notebook clips are cropped to different time windows, so the per-second
   synchronizability series cannot be compared bin by bin. Comparing instead the
   biomarker itself, the overall pre-to-onset drop in synchronizability (one value
@@ -63,6 +67,7 @@ before to after onset:
 
 - **Their code:** [`ieeg-portal/EpiVR`](https://github.com/ieeg-portal/EpiVR), notebook [`e01A. Connectivity Matrix as feature.ipynb`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/rsrch_vresect_validation/e01A.%20Connectivity%20Matrix%20as%20feature.ipynb) (+ helper [`akhambhati/Echobase`](https://github.com/akhambhati/Echobase)).
 - **Their data:** the per-second series [`data/e01A_broadband_CC.csv`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/data/e01A_broadband_CC.csv) the same repo released (present before commit [`21df54d`](https://github.com/ieeg-portal/EpiVR/commit/21df54d19dc21c53bb0d61c3f03e5838196ab135)), plus the raw recordings on iEEG.org / OpenNeuro.
+- **Their cohort:** patient identities validated against the published list in Kini and Bernabei et al., *Brain* 2019 ([10.1093/brain/awz303](https://doi.org/10.1093/brain/awz303)), Table S1. HUP IDs match once zero-padded (HUP64 = HUP064) and the per-patient seizure counts agree, confirming these are the same patients as in ds004100 rather than a numbering coincidence; HUP111 is excluded for a seizure-count mismatch.
 - **Our code:** [`hup_synchronizability_auc.py`](hup_synchronizability_auc.py).
 - **Match:** our scoring of the authors' recovered series reproduces **0.825 vs the published 0.89**, so the scoring step is faithful; but the biomarker computed from public raw signal agrees with theirs only weakly at the patient level (synchronizability-drop **r = 0.42**, n = 13; the clips are cropped differently in time, so no per-second comparison is possible), so the signal pipeline itself is not demonstrably reproduced from public data.
 
