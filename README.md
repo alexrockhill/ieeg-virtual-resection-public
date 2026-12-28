@@ -26,12 +26,12 @@ pipeline does not.**
   paper's statistic directly on the authors' released per-second synchronizability
   series reproduces their result: **AUC 0.825** over the 26 recoverable patients,
   21 of 26 correct at the paper's own threshold. This runs entirely on the authors'
-  own recovered intermediate values, including the Mayo patients whose recordings
-  are not public; it confirms the scoring step, not an independent reproduction
-  from signal.
-- **Raw to measure (public signal, patient level only).** Only the HUP patients
-  can appear in the public ds004100; the Mayo recordings are not public, and 13 HUP
-  patients appear in both the authors' cohort and ds004100. The public clips and the
+  own recovered intermediate values, including the Mayo patients, who are not in
+  ds004100; it confirms the scoring step, not an independent reproduction from
+  signal.
+- **Raw to measure (public signal, patient level only).** The Mayo patients are
+  not in ds004100, so only the authors' HUP patients can be matched to it; 13 of
+  them appear in both the authors' cohort and ds004100. The public clips and the
   authors' notebook clips are cropped to different time windows, so the per-second
   synchronizability series cannot be compared bin by bin. Comparing instead the
   biomarker itself, the overall pre-to-onset drop in synchronizability (one value
