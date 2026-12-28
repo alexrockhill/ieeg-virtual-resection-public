@@ -179,20 +179,27 @@ improves, is the natural next step.
 public ds003029 is entirely ECoG; its multifocal SEEG cases (almost all Cleveland
 Clinic) are not in the public release and cannot be checked. Within the public ECoG
 cases (n=20; umf004, the lone SEEG, excluded), fragility P(success) separates
-outcome only on the more focal implants. Sweeping the focality cutoff, its accuracy
-across the included group rises from 0.60 over all 20 cases to roughly 0.80 on the
-more focal subgroups (the far tail is one or two patients); its predictive power
-sits in the focal implants, not the multifocal SEEG cases, which public data cannot
-test.
+outcome only on the more focal implants, and only barely. Sweeping the focality
+cutoff, its accuracy across the included group rises from 0.60 over all 20 cases to
+roughly 0.80 on the more focal subgroups. But a control that just predicts the
+majority (good) outcome rises too: over all 20 it scores 0.65 against fragility's
+0.60, and across much of the focal range fragility predicts "good" for nearly
+everyone and merely matches that base rate. It pulls clear of the control only on
+the three or four most focal implants (0.75-1.00 against a 0.50-0.67 base rate) -- a
+real but tiny edge on a handful of patients; in the multifocal SEEG cases, which
+public data cannot test, it is untested.
 
 ![Fragility accuracy against the focality cutoff; accuracy across the included ECoG group climbs as the cutoff keeps only more focal cases](fragility_focality.png)
 
-**The same pattern holds when fragility is run on HUP.** Across all 55 HUP patients
-fragility P(success) is at chance (AUC 0.47, accuracy 0.62), but its accuracy climbs
-on the more focal subgroups, reaching 0.78 to 0.88 on the most focal handful of
-implants and classifying the single most focal patient correctly. Fragility was
-built general-purpose, with no focal/multifocal distinction, yet wherever it has any
-signal, in the public ECoG cohort or in HUP, that signal is on the focal implants.
+**On HUP even that edge disappears: the focal climb is entirely a base-rate
+effect.** Across all 55 HUP patients fragility P(success) is at chance (AUC 0.47,
+accuracy 0.62), and its accuracy does climb on the more focal subgroups, reaching
+0.78 to 0.88 on the most focal handful. But the more focal HUP implants are also the
+ones with good outcomes, so the guess-all-good control climbs faster: it equals or
+beats fragility at every cutoff, and the most focal handful are all seizure-free
+(control 1.00), where fragility misclassifies a few and so never beats the baseline
+on HUP. The small above-baseline edge fragility shows on the focal ECoG tail does
+not reappear here; the HUP climb is the shifting base rate, not fragility signal.
 
 ![Fragility P(success) accuracy on HUP across subgroups of increasing focality; at chance overall but rising on the more focal cases](fragility_focality_hup.png)
 

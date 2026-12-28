@@ -38,14 +38,17 @@ base = float(np.mean(pred == yv))
 print(f"HUP fragility cohort n={len(t)} ({int(yv.sum())} seizure-free / {int((yv==0).sum())} not); "
       f"whole-cohort AUC {roc_auc_score(yv, pv):.3f}, accuracy {base:.3f}")
 cuts = np.unique(foc)
-S = pd.DataFrame([(ct, int((foc >= ct).sum()), float(np.mean(pred[foc >= ct] == yv[foc >= ct])))
-                  for ct in cuts if (foc >= ct).sum() >= 1], columns=["cut", "n", "acc"])
+S = pd.DataFrame([(ct, int((foc >= ct).sum()), float(np.mean(pred[foc >= ct] == yv[foc >= ct])),
+                   float(np.mean(yv[foc >= ct])))
+                  for ct in cuts if (foc >= ct).sum() >= 1], columns=["cut", "n", "acc", "ctrl"])
 print(S.round(3).to_string(index=False))
 t.to_csv(f"{HOME}/fragility_focality_hup.csv", index=False)
 
 sns.set_theme(style="whitegrid", context="notebook")
 fig, ax = plt.subplots(figsize=(8.5, 4.8))
-ax.plot(S["cut"], S["acc"], "-o", color="#0173B2", lw=2.2, ms=5, label="accuracy (included group)")
+ax.plot(S["cut"], S["acc"], "-o", color="#0173B2", lw=2.2, ms=5, label="fragility accuracy (included group)")
+ax.plot(S["cut"], S["ctrl"], "-s", color="#DE8F05", lw=1.8, ms=4,
+        label="control: guess all good outcome")
 ax.axhline(base, color="0.55", ls="--", lw=1.2, label=f"whole HUP cohort ({base:.2f})")
 for _, r in S.iloc[::6].iterrows():
     ax.annotate(f"n={int(r.n)}", (r.cut, r.acc), textcoords="offset points",
@@ -53,8 +56,8 @@ for _, r in S.iloc[::6].iterrows():
 ax.set_xlabel("focality cutoff  (keep cases with focality score >= cutoff; higher = more focal)")
 ax.set_ylabel("fragility accuracy across included group")
 ax.set_ylim(0.3, 1.0)
-ax.set_title("Fragility P(success) on HUP: accuracy rises on the more focal\n"
-             "subgroups, though overall it is at chance (ds004100)", fontsize=11)
+ax.set_title("On HUP the focal-subgroup accuracy gain is a base-rate effect:\n"
+             "guessing all good outcome does as well or better (ds004100)", fontsize=11)
 ax.legend(fontsize=9, loc="lower right", framealpha=0.95)
 sns.despine(ax=ax)
 fig.tight_layout(pad=1.2)

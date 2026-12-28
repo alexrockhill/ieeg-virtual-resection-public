@@ -73,12 +73,15 @@ t.to_csv(f"{HOME}/fragility_focality_ecog.csv", index=False)
 foc, yv, pv = t["focality"].to_numpy(), t["y"].to_numpy(int), t["p"].to_numpy()
 pred = (pv > 0.5).astype(int)
 cuts = np.unique(foc)
-S = pd.DataFrame([(c, int((foc >= c).sum()), float(np.mean(pred[foc >= c] == yv[foc >= c])))
-                  for c in cuts if (foc >= c).sum() >= 1], columns=["cut", "n", "acc"])
+S = pd.DataFrame([(c, int((foc >= c).sum()), float(np.mean(pred[foc >= c] == yv[foc >= c])),
+                   float(np.mean(yv[foc >= c])))
+                  for c in cuts if (foc >= c).sum() >= 1], columns=["cut", "n", "acc", "ctrl"])
 
 sns.set_theme(style="whitegrid", context="notebook")
 fig, ax = plt.subplots(figsize=(8.5, 4.8))
-ax.plot(S["cut"], S["acc"], "-o", color="#0173B2", lw=2.2, ms=5, label="accuracy (included group)")
+ax.plot(S["cut"], S["acc"], "-o", color="#0173B2", lw=2.2, ms=5, label="fragility accuracy (included group)")
+ax.plot(S["cut"], S["ctrl"], "-s", color="#DE8F05", lw=1.8, ms=4,
+        label="control: guess all good outcome")
 base = float(np.mean(pred == yv))
 ax.axhline(base, color="0.55", ls="--", lw=1.2, label=f"whole ECoG cohort ({base:.2f})")
 for _, r in S.iloc[::6].iterrows():
@@ -87,7 +90,8 @@ for _, r in S.iloc[::6].iterrows():
 ax.set_xlabel("focality cutoff  (keep cases with focality score >= cutoff; higher = more focal)")
 ax.set_ylabel("fragility accuracy across included group")
 ax.set_ylim(0.3, 1.0)
-ax.set_title("Fragility P(success): accuracy rises on more focal ECoG cases (ds003029)", fontsize=11)
+ax.set_title("Fragility P(success) only edges past guessing all good outcome,\n"
+             "and only on the most focal ECoG cases (ds003029)", fontsize=11)
 ax.legend(fontsize=9, loc="lower right", framealpha=0.95)
 sns.despine(ax=ax)
 fig.tight_layout(pad=1.2)
