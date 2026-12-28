@@ -185,6 +185,11 @@ arm it is at chance (AUC **0.52**, n=10). So on the patients we can check, the
 algorithm's predictive power sits in the focal implants, not in the multifocal
 SEEG cases it is meant for, which stay untested in public data.
 
+| ECoG arm (median focality split) | n | MORF P(success) AUC | accuracy |
+|---|---|---|---|
+| focal (small implant, focal ictal beta) | 10 | **0.75** | 0.80 |
+| multifocal | 10 | 0.52 | 0.40 |
+
 ![Fragility MORF P(success) against focality on the public ECoG cohort; the model separates outcome in the focal arm, not the multifocal one](fragility_focality.png)
 
 ---
