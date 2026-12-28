@@ -19,21 +19,30 @@ Published headline: **AUC 0.89** for the drop in whole-network synchronizability
 from before to after seizure onset, one value per patient, on 28 ECoG patients
 (20 HUP + 8 Mayo; 17 seizure-free / 11 not).
 
-**Reproduces on the authors' own data, at both stages.**
+**The scoring reproduces on the authors' own recovered values; the from-raw
+pipeline does not.**
 
-- Raw to measure: our signal pipeline reproduces the authors' released per-second
-  synchronizability series at Pearson **r = 0.73** across the 15 patients shared
-  with ds004100 (mean absolute difference 0.058 on a measure spanning ~0.5-0.7).
-- Measure to prediction: recomputing the paper's statistic from that released
-  series over the 26 recoverable patients gives **AUC 0.825**, and classifies 21
-  of 26 correctly at the paper's own threshold.
+- **Measure to prediction (recovered notebook values, no raw data).** Scoring the
+  paper's statistic directly on the authors' released per-second synchronizability
+  series reproduces their result: **AUC 0.825** over the 26 recoverable patients,
+  21 of 26 correct at the paper's own threshold. This runs entirely on the authors'
+  own recovered intermediate values, including the Mayo patients whose recordings
+  are not public; it confirms the scoring step, not an independent reproduction
+  from signal.
+- **Raw to measure (public signal, strictly matched subjects).** Only the HUP
+  patients can appear in the public ds004100; the Mayo recordings are not public.
+  Of the authors' 20 HUP patients, 17 match a public recording by subject, and even
+  then the same seizure clip cannot be confirmed. On those strictly matched
+  subjects our from-raw synchronizability correlates with the authors' measure at
+  only Pearson **r = 0.71** (mean over the pre-onset window), low enough that it
+  does not by itself establish that the signal pipeline reproduces theirs.
 
 **Replication provenance**
 
 - **Their code:** [`ieeg-portal/EpiVR`](https://github.com/ieeg-portal/EpiVR), notebook [`e01A. Connectivity Matrix as feature.ipynb`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/rsrch_vresect_validation/e01A.%20Connectivity%20Matrix%20as%20feature.ipynb) (+ helper [`akhambhati/Echobase`](https://github.com/akhambhati/Echobase)).
 - **Their data:** the per-second series [`data/e01A_broadband_CC.csv`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/data/e01A_broadband_CC.csv) the same repo released (present before commit [`21df54d`](https://github.com/ieeg-portal/EpiVR/commit/21df54d19dc21c53bb0d61c3f03e5838196ab135)), plus the raw recordings on iEEG.org / OpenNeuro.
 - **Our code:** [`hup_synchronizability_auc.py`](hup_synchronizability_auc.py).
-- **Match:** our measure vs theirs **r = 0.73** (n = 15); our scoring of their series reproduces **0.825 vs the published 0.89**. We match the authors' own output at both stages, so the implementation is faithful; where the public cohort diverges, it is the patients that differ.
+- **Match:** our scoring of the authors' recovered series reproduces **0.825 vs the published 0.89**, so the scoring step is faithful; but our from-raw measure matches theirs only weakly (**r = 0.71** across the 17 subject-matched HUP patients, same seizure unconfirmed), so the signal pipeline itself is not demonstrably reproduced from public data.
 
 ---
 
