@@ -288,3 +288,28 @@ statistic (0.57 / 0.66, main matrix), with cross-cohort transfer 0.30-0.45. The
 forest has no multivariate structure to exploit; synchronizability's signal is
 the single drop. Scripts: `sync_morf.py`, `run_sync_morf_ds004100.py`,
 `run_sync_morf_ds003029.py`, `score_morf.py`.
+
+### MORF quantile count
+
+The MORF feature map takes ten quantiles of the fragility distribution per group
+(SOZ, non-SOZ) at each time point, the paper's choice. Sweeping that count on the
+home Li (ds003029) cohort, with each patient's raw peri-onset heatmap recomputed
+once and re-quantiled at each setting, the random-forest P(success) AUC (stratified
+CV, mean over 25 seeds) is:
+
+| quantiles per group | features | CV AUC (mean +/- std) |
+|---|---|---|
+| 2 | 160 | 0.654 +/- 0.038 |
+| 3 | 240 | 0.687 +/- 0.026 |
+| 5 | 400 | 0.694 +/- 0.018 |
+| 8 | 640 | 0.705 +/- 0.020 |
+| 10 (paper) | 800 | 0.708 +/- 0.020 |
+| 12 | 960 | 0.707 +/- 0.021 |
+| 15 | 1200 | 0.712 +/- 0.020 |
+| 20 | 1600 | 0.710 +/- 0.025 |
+| 30 | 2400 | 0.713 +/- 0.022 |
+
+The count barely matters above about five quantiles: the AUC plateaus at
+~0.69-0.71 and the paper's ten is indistinguishable from its neighbors, with only
+the coarse two-quantile map clearly worse. The result does not hinge on this
+modelling choice.
