@@ -212,10 +212,11 @@ the two arms:
 | multifocal | 35 | 118 | 60% | 0.48 | 54% |
 | focal | 21 | 89 | 17% | 0.88 | **81%** |
 
-The focal arm (small, unilateral, focal ictal beta) is the mostly-ECoG resection
-population synchronizability was built for; the multifocal arm (large, bilateral,
-widespread) is the complex SEEG population fragility was built for. Routing each
-arm to the algorithm validated on it, and testing whether within-arm outcome
+The focal arm (small, unilateral, focal ictal beta) is a mostly-ECoG resection
+population like the one synchronizability was developed on; the multifocal arm
+(large, bilateral, widespread) is a complex SEEG population. Neither surgical-success
+model was built with this focal/multifocal split in mind, so routing each arm to the
+algorithm that performs better on it, and testing whether within-arm outcome
 prediction improves, is the natural next step: match the algorithm to the case
 rather than applying one to all.
 
