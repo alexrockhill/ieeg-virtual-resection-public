@@ -19,8 +19,12 @@ Published headline: **AUC 0.89** for the drop in whole-network synchronizability
 from before to after seizure onset, one value per patient, on 28 ECoG patients
 (20 HUP + 8 Mayo; 17 seizure-free / 11 not).
 
-**The scoring reproduces on the authors' own recovered values; the from-raw
-pipeline does not.**
+**The scoring reproduces on the authors' own recovered values, but the biomarker
+does not reproduce from the public raw signal. 13 patients overlap across the paper
+(Brain 2019 Table S1), the authors' notebook, and our code on ds004100, and on those
+13 the results do not match: with the only data that is public, the replication
+fails, because the OpenNeuro recordings and the authors' notebook clips are cropped
+to different time windows.**
 
 - **Measure to prediction (recovered notebook values, no raw data).** Scoring the
   paper's statistic directly on the authors' released per-second synchronizability
@@ -39,9 +43,11 @@ pipeline does not.**
   authors' notebook clips are cropped to different time windows, so the per-second
   synchronizability series cannot be compared bin by bin. Comparing instead the
   biomarker itself, the overall pre-to-onset drop in synchronizability (one value
-  per patient), our from-raw drop and the authors' drop agree only weakly across
-  those 13 subjects: Pearson **r = 0.42** (not significant). The signal pipeline is
-  not demonstrably reproduced from public data.
+  per patient), our from-raw drop and the authors' drop do not match across those 13
+  subjects: Pearson **r = 0.42** (not significant). With the only data that is
+  public, the replication fails: the OpenNeuro clips and the authors' notebook clips
+  cover different time windows, so neither the per-second series nor the per-patient
+  drop can be reconciled, and the signal pipeline is not reproduced.
 
 Per-patient synchronizability drop, ours (from public ds004100 raw) vs the authors'
 (recovered notebook values), oriented so positive = synchronizability falls from
@@ -69,7 +75,7 @@ before to after onset:
 - **Their data:** the per-second series [`data/e01A_broadband_CC.csv`](https://github.com/ieeg-portal/EpiVR/blob/5a871fe/data/e01A_broadband_CC.csv) the same repo released (present before commit [`21df54d`](https://github.com/ieeg-portal/EpiVR/commit/21df54d19dc21c53bb0d61c3f03e5838196ab135)), plus the raw recordings on iEEG.org / OpenNeuro.
 - **Their cohort:** patient identities validated against the published list in Kini and Bernabei et al., *Brain* 2019 ([10.1093/brain/awz303](https://doi.org/10.1093/brain/awz303)), Table S1. HUP IDs match once zero-padded (HUP64 = HUP064) and the per-patient seizure counts agree, confirming these are the same patients as in ds004100 rather than a numbering coincidence; HUP111 is excluded for a seizure-count mismatch.
 - **Our code:** [`hup_synchronizability_auc.py`](hup_synchronizability_auc.py).
-- **Match:** our scoring of the authors' recovered series reproduces **0.825 vs the published 0.89**, so the scoring step is faithful; but the biomarker computed from public raw signal agrees with theirs only weakly at the patient level (synchronizability-drop **r = 0.42**, n = 13; the clips are cropped differently in time, so no per-second comparison is possible), so the signal pipeline itself is not demonstrably reproduced from public data.
+- **Match:** our scoring of the authors' recovered series reproduces **0.825 vs the published 0.89**, so the scoring step is faithful; but the biomarker computed from public raw signal agrees with theirs only weakly at the patient level (synchronizability-drop **r = 0.42**, n = 13; the clips are cropped differently in time, so no per-second comparison is possible), so the from-raw replication fails on the data that is publicly available.
 
 ---
 
