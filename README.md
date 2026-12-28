@@ -83,7 +83,7 @@ value level**, not just described:
   (SOZ-vs-rest **AUC 0.90**), confirming our per-contact fragility values match
   theirs before any prediction is built on them.
 - **Surgical-success model:** reproducing the authors' own feature map and forest
-  ([arXiv:1909.11799](https://arxiv.org/abs/1909.11799), MORF), the model reaches
+  ([arXiv:1909.11799](https://arxiv.org/abs/1909.11799)), the model reaches
   **AUC 0.74** on the home Fragility Multicenter cohort (near the published 0.89), confirming the
   modelling layer is faithful too.
 
@@ -91,8 +91,8 @@ value level**, not just described:
 
 - **Their code:** [`adam2392/fragility_in_ieeg`](https://github.com/adam2392/fragility_in_ieeg) (interpretability derivatives; algorithm archived at [doi:10.34747/eagk-r33477](https://doi.org/10.34747/eagk-r33477)).
 - **Their data:** OpenNeuro ds003029 + their released per-subject SOZ / non-SOZ fragility values.
-- **Our code:** [`neural_fragility.py`](neural_fragility.py); the MORF model in [`fragility_morf.py`](fragility_morf.py).
-- **Match:** pt1 SOZ-vs-rest AUC **0.90** against the authors' near-perfect exemplar (implementation check); the MORF forest reaches **0.74** on the home Fragility Multicenter cohort, near the published **0.89**. The P(success) model matches the authors on the authors' data.
+- **Our code:** [`neural_fragility.py`](neural_fragility.py); the surgical-success model in [`fragility_morf.py`](fragility_morf.py).
+- **Match:** pt1 SOZ-vs-rest AUC **0.90** against the authors' near-perfect exemplar (implementation check); the fragility forest reaches **0.74** on the home Fragility Multicenter cohort, near the published **0.89**. The P(success) model matches the authors on the authors' data.
 
 ---
 
@@ -100,7 +100,7 @@ value level**, not just described:
 
 The published numbers are home-cohort results (both ~0.89, reproduced above:
 synchronizability 0.825 on the authors' recovered series, fragility 0.74 from the
-MORF forest on its home Fragility Multicenter cohort). On the independent public cohorts,
+fragility forest on its home Fragility Multicenter cohort). On the independent public cohorts,
 surgical-success separation collapses:
 
 | Measure \ cohort | HUP (ds004100) | Fragility Multicenter (ds003029) |
@@ -143,50 +143,43 @@ good contacts), and ictal beta involvement (fraction of contacts whose 13-30 Hz
 power changes more than two-fold from 60 s before onset to 20 s after).
 
 Combined a priori (unilateral, small implant, focal ictal beta), the focality
-score reaches **AUC 0.65** against surgical success, about the same as the
-lesional/non-lesional call (0.64) and no better. A fitted logistic model does not
-cross-validate above chance (leave-one-out 0.52), the features being collinear
-focality proxies with only 56 patients. Pre-treatment focality is a weak predictor
-of surgical success. What it does cleanly is **sort patients into the two arms**:
+score reaches **AUC 0.65** against surgical success, matching the lesional/non-lesional
+call (0.64); a fitted logistic model does not cross-validate above chance
+(leave-one-out 0.52). Pre-treatment focality is a weak predictor of surgical
+success; what it does is sort patients into two arms. Sweeping the split, the best
+separation (balanced accuracy 0.64) barely beats the median split (0.62) and never
+leaves the neighborhood of chance:
 
-| Arm (median focality split) | n | median contacts | beta involvement | unilateral | surgical success |
+| Arm (peak focality split) | n | median contacts | beta involvement | unilateral | surgical success |
 |---|---|---|---|---|---|
-| multifocal | 28 | 124 | 59% | 0.41 | 54% |
-| focal | 28 | 90 | 29% | 0.85 | **75%** |
+| multifocal | 35 | 118 | 60% | 0.48 | 54% |
+| focal | 21 | 89 | 17% | 0.88 | **81%** |
 
-![Candidacy score by surgical success, with the focal/multifocal threshold](candidacy_distribution.png)
+![Balanced accuracy of the focality split swept over the cutoff; the peak barely beats the median split and hugs chance](candidacy_split_sweep.png)
 
-Seizure-free patients skew toward the focal end and non-seizure-free patients
-toward the multifocal end, but the distributions overlap (AUC 0.65): the score
-sorts cases into arms, it does not cleanly separate them. The focal arm (small,
-unilateral, focal ictal beta) is the mostly-ECoG resection population
-synchronizability was built for; the multifocal arm (large, bilateral, widespread)
-is the complex SEEG population fragility was built for. Routing each arm to the
-algorithm validated on it, and testing whether within-arm prediction of surgical
-success improves, is the natural next step.
+The focal arm (small, unilateral, focal ictal beta) is the mostly-ECoG population
+synchronizability was built for; the multifocal arm (large, bilateral) is the
+complex SEEG population fragility was built for. Routing each arm to the algorithm
+validated on it is the natural next step.
 
 **On the fragility side the split only partly checks out, and only for ECoG.** The
-fragility surgical-success model can be put through the same focal/multifocal cut
-on its home cohort, but the public ds003029 is entirely ECoG: the complex
-multifocal SEEG cases (almost all Cleveland Clinic), the population fragility was
-built for and the arm just described, are not in the public release and cannot be
-checked at all. Within the public ECoG cases (n=20; umf004, the lone SEEG, is
-excluded), split at the median focality score, the MORF P(success) separates
-seizure-free from not only in the focal arm (AUC **0.75**, n=10); in the multifocal
-arm it is at chance (AUC **0.52**, n=10). So on the patients we can check, the
-algorithm's predictive power sits in the focal implants, not in the multifocal
-SEEG cases it is meant for, which stay untested in public data.
+public ds003029 is entirely ECoG, so the multifocal SEEG cases fragility was built
+for (almost all Cleveland Clinic) are absent and cannot be checked. Within the
+public ECoG cases (n=20; umf004, the lone SEEG, excluded), split at the median
+focality score, fragility P(success) separates seizure-free from not in the more
+focal cases (AUC **0.75**, n=10) but is at chance in the less focal cases (AUC
+**0.52**, n=10): its predictive power sits in the focal implants, not the multifocal
+SEEG cases it is meant for.
 
-| ECoG arm (median focality split) | n | MORF P(success) AUC | accuracy |
+| ECoG arm | n | fragility P(success) AUC | accuracy |
 |---|---|---|---|
-| focal (small implant, focal ictal beta) | 10 | **0.75** | 0.80 |
-| multifocal | 10 | 0.52 | 0.40 |
+| more focal | 10 | **0.75** | 0.80 |
+| less focal | 10 | 0.52 | 0.40 |
 
-Sweeping the focality cutoff, the MORF accuracy across the included (more-focal)
-group rises from 0.60 over all 20 ECoG cases to 0.80 once restricted to the focal
-half, then falls back at very small group sizes:
+Sweeping that cutoff, fragility accuracy across the included (more focal) group
+rises from 0.60 over all 20 ECoG cases to 0.80 at the focal half:
 
-![Fragility MORF accuracy against the focality cutoff: accuracy across the included ECoG group climbs as the cutoff keeps only more focal cases](fragility_focality.png)
+![Fragility accuracy against the focality cutoff; accuracy across the included ECoG group climbs as the cutoff keeps only more focal cases](fragility_focality.png)
 
 ---
 

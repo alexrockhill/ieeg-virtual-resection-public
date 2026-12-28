@@ -77,20 +77,19 @@ S = pd.DataFrame([(c, int((foc >= c).sum()), float(np.mean(pred[foc >= c] == yv[
                   for c in cuts if (foc >= c).sum() >= 4], columns=["cut", "n", "acc"])
 
 sns.set_theme(style="whitegrid", context="notebook")
-fig, ax = plt.subplots(figsize=(7, 4.6))
-ax.plot(S["cut"], S["acc"], "-o", color="#0173B2", lw=2.2, ms=5)
+fig, ax = plt.subplots(figsize=(8.5, 4.8))
+ax.plot(S["cut"], S["acc"], "-o", color="#0173B2", lw=2.2, ms=5, label="accuracy (included group)")
 base = float(np.mean(pred == yv))
 ax.axhline(base, color="0.55", ls="--", lw=1.2, label=f"whole ECoG cohort ({base:.2f})")
 for _, r in S.iloc[::6].iterrows():
     ax.annotate(f"n={int(r.n)}", (r.cut, r.acc), textcoords="offset points",
                 xytext=(0, 8), ha="center", fontsize=8, color="0.4")
-ax.set_xlabel("focality cutoff  (include patients with focality score >= cutoff; higher = more focal)")
-ax.set_ylabel("MORF accuracy across the included group")
+ax.set_xlabel("focality cutoff  (keep cases with focality score >= cutoff; higher = more focal)")
+ax.set_ylabel("fragility accuracy across included group")
 ax.set_ylim(0.3, 1.0)
-ax.set_title("Fragility MORF P(success): the more focal the included ECoG cases,\n"
-             "the higher the accuracy (ds003029)", fontsize=11)
-ax.legend(fontsize=9, loc="lower right")
+ax.set_title("Fragility P(success): accuracy rises on more focal ECoG cases (ds003029)", fontsize=11)
+ax.legend(fontsize=9, loc="lower right", framealpha=0.95)
 sns.despine(ax=ax)
-fig.tight_layout()
+fig.tight_layout(pad=1.2)
 fig.savefig(f"{HOME}/fragility_focality.png", bbox_inches="tight", dpi=120)
 print("wrote fragility_focality.png")
