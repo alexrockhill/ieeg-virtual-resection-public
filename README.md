@@ -175,33 +175,36 @@ built with this focal/multifocal split in mind, so routing each arm to the
 algorithm that performs better on it, and testing whether within-arm prediction
 improves, is the natural next step.
 
-**On the fragility side the pattern only partly checks out, and only for ECoG.** The
-public ds003029 is entirely ECoG; its multifocal SEEG cases (almost all Cleveland
-Clinic) are not in the public release and cannot be checked. Within the public ECoG
-cases (n=20; umf004, the lone SEEG, excluded), fragility P(success) separates
-outcome only on the more focal implants, and only barely. Sweeping the focality
-cutoff, its accuracy across the included group rises from 0.60 over all 20 cases to
-roughly 0.80 on the more focal subgroups. But a control that just predicts the
-majority (good) outcome rises too: over all 20 it scores 0.65 against fragility's
-0.60, and across much of the focal range fragility predicts "good" for nearly
-everyone and merely matches that base rate. It pulls clear of the control only on
-the three or four most focal implants (0.75-1.00 against a 0.50-0.67 base rate) -- a
-real but tiny edge on a handful of patients; in the multifocal SEEG cases, which
-public data cannot test, it is untested.
+**Does fragility work on a focal subset?** A focality score built from the implant
+size and ictal beta (above) is itself an outcome predictor (AUC 0.65), so sorting
+patients by it and keeping the focal arm preferentially keeps the eventual successes
+and inflates a guess-all-good control -- the apparent focal gain is then partly that
+selection, not the algorithm. To remove the confound, focality here is defined
+**only from the electrode positions at the time of implant**, before any outcome or
+ictal signal: each lead is represented by its deepest contact (the contact nearest
+the implant centroid -- the medial tip of a depth, the most interior contact of a
+grid), and the score is the median pairwise distance between those per-lead targets.
+A compact implant (small median distance) is focal. This measure is essentially
+uncorrelated with outcome (AUC 0.41, n.s.), so it does not pre-sort by success. The
+public ds003029 has no electrode coordinates, so it cannot be computed there; this
+is HUP-only ([`plot_fragility_focality_hup.py`](plot_fragility_focality_hup.py),
+[`implant_spread_ds004100.csv`](implant_spread_ds004100.csv)).
 
-![Fragility accuracy against the focality cutoff; accuracy across the included ECoG group climbs as the cutoff keeps only more focal cases](fragility_focality.png)
+**With the confound removed, fragility still has no genuine focal subset on HUP.**
+Across all 55 patients fragility P(success) is at chance (AUC 0.47, accuracy 0.62,
+base rate 0.66). Because the position measure no longer tracks outcome, the
+guess-all-good control no longer climbs with focality -- it drifts down toward 0.5
+on the most compact implants, which carry *more* failures, not fewer. Fragility's
+accuracy does sit above that de-inflated control on the compact-implant subgroups
+(about 0.75-0.80 on the ~10 most compact, against a control of 0.50-0.70). But that
+edge is the same base-rate effect in mirror image: the included-group **AUC stays at
+or below chance at every cutoff** (median 0.50, falling to about 0.33 on the most
+compact subgroups), so fragility is not ranking these patients -- its fixed 0.5
+threshold simply predicts "fail" often enough to be rewarded where failures are
+common. No focality cutoff gives fragility both a real AUC lift and an accuracy gain,
+so there is no compact-implant subset on which it genuinely separates outcome.
 
-**On HUP even that edge disappears: the focal climb is entirely a base-rate
-effect.** Across all 55 HUP patients fragility P(success) is at chance (AUC 0.47,
-accuracy 0.62), and its accuracy does climb on the more focal subgroups, reaching
-0.78 to 0.88 on the most focal handful. But the more focal HUP implants are also the
-ones with good outcomes, so the guess-all-good control climbs faster: it equals or
-beats fragility at every cutoff, and the most focal handful are all seizure-free
-(control 1.00), where fragility misclassifies a few and so never beats the baseline
-on HUP. The small above-baseline edge fragility shows on the focal ECoG tail does
-not reappear here; the HUP climb is the shifting base rate, not fragility signal.
-
-![Fragility P(success) accuracy on HUP across subgroups of increasing focality; at chance overall but rising on the more focal cases](fragility_focality_hup.png)
+![Fragility P(success) on HUP vs an implant-geometry focality measure; accuracy edges above the de-inflated control on compact implants but the included-group AUC stays at or below chance, so the edge is a base-rate effect](fragility_focality_hup.png)
 
 ---
 
